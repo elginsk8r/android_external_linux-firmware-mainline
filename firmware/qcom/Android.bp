@@ -60,6 +60,20 @@ prebuilt_firmware {
 }
 
 prebuilt_firmware {
+    name: "linux_firmware_qcom-a660",
+    srcs: [
+        "a660_gmu.bin",
+        "a660_sqe.fw",
+    ],
+    dsts: [
+        "a660_gmu.bin",
+        "a660_sqe.fw",
+    ],
+    relative_install_path: "qcom",
+    soc_specific: true,
+}
+
+prebuilt_firmware {
     name: "linux_firmware_qcom-a722",
     srcs: [
         "eliza/gen71700_zap.mbn",
