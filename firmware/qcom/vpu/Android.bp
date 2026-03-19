@@ -1,0 +1,23 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_firmware {
+    name: "linux_firmware_qcom-vpu30_p4_s7",
+    src: "vpu30_p4_s7.mbn",
+    filename_from_src: true,
+    soc_specific: true,
+    sub_dir: "qcom/vpu",
+}
+
+install_symlink {
+    name: "linux_firmware_qcom_vpu30_p4-symlink-1",
+    visibility: ["//visibility:private"],
+    symlink_target: "/vendor/firmware/qcom/vpu/vpu30_p4_s7.mbn",
+    installed_location: "firmware/qcom/vpu/vpu30_p4.mbn",
+    vendor: true,
+    required: [
+        "linux_firmware_qcom-vpu30_p4_s7",
+    ],
+}
