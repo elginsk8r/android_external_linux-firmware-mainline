@@ -1,0 +1,22 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_firmware {
+    name: "linux_firmware_qcom-apq8016",
+    srcs: [
+        "mba.mbn",
+        "modem.mbn",
+        "wcnss.mbn",
+        "WCNSS_qcom_wlan_nv_sbc.bin",
+    ],
+    dsts: [
+        "mba.mbn",
+        "modem.mbn",
+        "wcnss.mbn",
+        "WCNSS_qcom_wlan_nv_sbc.bin",
+    ],
+    relative_install_path: "qcom/apq8016",
+    soc_specific: true,
+}
