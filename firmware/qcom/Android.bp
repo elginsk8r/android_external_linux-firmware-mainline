@@ -113,18 +113,15 @@ prebuilt_firmware {
 }
 
 prebuilt_firmware {
-    name: "linux_firmware_qcom-sm7750",
+    name: "linux_firmware_qcom_vpu30_p4_s7",
     srcs: [
-        "vpu/vpu33_p2_s7.mbn",
+        "vpu/vpu30_p4_s7.mbn",
     ],
     dsts: [
-        "vpu/vpu33_p2_s7.mbn",
+        "vpu/vpu30_p4_s7.mbn",
     ],
     relative_install_path: "qcom",
     soc_specific: true,
-    required: [
-        "linux_firmware_qcom-a722",
-    ],
 }
 
 install_symlink {
@@ -136,21 +133,35 @@ install_symlink {
 }
 
 prebuilt_firmware {
-    name: "linux_firmware_qcom-sm8550",
+    name: "linux_firmware_qcom_vpu33_p2_s7",
     srcs: [
-        "vpu/vpu30_p4_s7.mbn",
+        "vpu/vpu33_p2_s7.mbn",
     ],
     dsts: [
-        "vpu/vpu30_p4_s7.mbn",
+        "vpu/vpu33_p2_s7.mbn",
     ],
     relative_install_path: "qcom",
     soc_specific: true,
-    required: [
-        "linux_firmware_ath12k-wcn7850",
-        "linux_firmware_qca-wcn785x",
-        "linux_firmware_qcom-a740",
-        "linux_firmware_qcom_vpu30_p4-symlink-1",
+}
+
+install_symlink {
+    name: "linux_firmware_qcom_vpu33_p2-symlink-1",
+    visibility: ["//visibility:private"],
+    symlink_target: "vpu33_p2_s7.mbn",
+    installed_location: "firmware/qcom/vpu/vpu33_p2.mbn",
+    vendor: true,
+}
+
+prebuilt_firmware {
+    name: "linux_firmware_qcom_vpu35_p4_s7",
+    srcs: [
+        "vpu/vpu35_p4_s7.mbn",
     ],
+    dsts: [
+        "vpu/vpu35_p4_s7.mbn",
+    ],
+    relative_install_path: "qcom",
+    soc_specific: true,
 }
 
 install_symlink {
@@ -159,20 +170,4 @@ install_symlink {
     symlink_target: "vpu35_p4_s7.mbn",
     installed_location: "firmware/qcom/vpu/vpu35_p4.mbn",
     vendor: true,
-}
-
-prebuilt_firmware {
-    name: "linux_firmware_qcom-sm8750",
-    srcs: [
-        "vpu/vpu35_p4_s7.mbn",
-    ],
-    dsts: [
-        "vpu/vpu35_p4_s7.mbn",
-    ],
-    relative_install_path: "qcom",
-    soc_specific: true,
-    required: [
-        "linux_firmware_qcom-a830",
-        "linux_firmware_qcom_vpu35_p4-symlink-1",
-    ],
 }
